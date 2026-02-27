@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Riosur Distribuidora - Productos y ofertas actualizados desde planilla. Pedidos por WhatsApp." />
+  <title>Riosur Distribuidora</title>
+
+  <style>
+    :root{
+      --red:#c9151a;
+      --yellow:#f2b705;
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --dark:#111827;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --radius:18px;
+      --shadow:0 10px 24px rgba(17,24,39,.06);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--dark)}
+    a{color:inherit}
+    .wrap{max-width:1120px;margin:0 auto;padding:20px}
+
+    header{
+      background:linear-gradient(135deg, var(--red), #a80f14);
+      color:#fff;
+      border-bottom:10px solid var(--yellow);
+    }
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:14px;overflow:hidden;
+      background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+      display:grid;place-items:center;font-weight:900
+    }
+    .logo img{width:100%;height:100%;object-fit:cover}
+    .brandTitle strong{display:block;font-size:15px;letter-spacing:.3px}
+    .brandTitle span{display:block;font-size:12px;opacity:.9}
+
+    .navLinks{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+    .navLinks a{
+      text-decoration:none;font-weight:800;font-size:13px;
+      padding:10px 12px;border-radius:999px;
+      background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+    }
+
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;padding:12px 0 22px;align-items:stretch}
+    @media (max-width: 900px){ .hero{grid-template-columns:1fr} .nav{flex-direction:column;align-items:flex-start} .navLinks{justify-content:flex-start} }
+
+    .hero h1{margin:0;font-size:34px}
+    .hero p{margin:10px 0 0;opacity:.95;line-height:1.6}
+
+    .heroCard{
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:var(--radius);
+      padding:16px;
+    }
+    .pill{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);
+      font-size:13px;margin:0 8px 10px 0;white-space:nowrap
+    }
+    .btnRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 14px;border-radius:14px;border:1px solid transparent;
+      font-weight:900;text-decoration:none;cursor:pointer
+    }
+    .btnPrimary{background:#22c55e;color:#06210f}
+    .btnDark{background:#111827;color:#fff;border-color:#111827}
+    .btnGhost{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+
+    main{padding:16px 0 10px}
+    section{scroll-margin-top:90px}
+    .sectionTitle{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:14px 0 10px}
+    .sectionTitle h2{margin:0;font-size:20px}
+    .sectionTitle span{color:var(--muted);font-size:13px}
+
+    .card{
+      background:var(--card);border-radius:var(--radius);border:1px solid var(--border);
+      padding:16px;box-shadow:var(--shadow)
+    }
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+
+    /* Productos */
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+    input, select{
+      padding:12px 12px;border-radius:14px;border:1px solid var(--border);
+      background:#fff;font:inherit;outline:none
+    }
+    .productsGrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top:12px;
+    }
+    @media (max-width: 980px){ .productsGrid{grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 620px){ .productsGrid{grid-template-columns: 1fr;} }
+
+    .pCard{
+      border:1px solid var(--border);border-radius:18px;background:#fff;overflow:hidden;
+      box-shadow:0 8px 18px rgba(17,24,39,.05);
+      display:flex;flex-direction:column;
+    }
+    .pImg{width:100%;height:160px;background:#f3f4f6;display:block;object-fit:cover}
+    .pBody{padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .pTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .pName{margin:0;font-weight:900}
+    .pCat{font-size:12px;color:var(--muted);font-weight:800}
+    .pDesc{margin:0;color:var(--muted);line-height:1.5;font-size:13px}
+    .pMeta{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{
+      font-size:12px;font-weight:800;color:#374151;
+      background:#fafafa;border:1px solid var(--border);
+      padding:6px 10px;border-radius:999px
+    }
+    .pActions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+    .pActions a{width:100%}
+
+    /* Ofertas */
+    .offersGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      margin-top:12px;
+    }
+    @media (max-width: 900px){ .offersGrid{grid-template-columns:1fr} }
+
+    .oCard{
+      background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;
+      box-shadow:0 8px 18px rgba(17,24,39,.05)
+    }
+    .oImg{width:100%;height:170px;background:#f3f4f6;object-fit:cover;display:block}
+    .oBody{padding:12px 12px 14px}
+    .badge{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:6px 10px;border-radius:999px;
+      background:#fff7ed;border:1px solid #fed7aa;
+      font-weight:900;font-size:12px;color:#9a3412
+    }
+    .oTitle{margin:10px 0 6px;font-weight:900}
+    .oDetail{margin:0;color:var(--muted);line-height:1.55}
+    .oFooter{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+    footer{padding:18px 0 34px;color:var(--muted);font-size:13px;text-align:center}
+    .hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+    .error{color:#b91c1c;font-weight:800}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo" aria-label="Logo Riosur">
+            <img src="logo.png" alt="Logo Riosur" onerror="this.style.display='none'; this.parentElement.textContent='RS';" />
+          </div>
+          <div class="brandTitle">
+            <strong>Riosur Distribuidora</strong>
+            <span>Río Cuarto y alrededores</span>
+          </div>
+        </div>
+
+        <nav class="navLinks">
+          <a href="#quienes">Quiénes somos</a>
+          <a href="#productos">Productos</a>
+          <a href="#ofertas">Ofertas</a>
+          <a href="#trabaja">Trabajá con nosotros</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+
+      <section class="hero">
+        <div>
+          <h1>Abastecimiento rápido para tu comercio</h1>
+          <p>Productos alimenticios para almacenes, despensas y comercios. Pedidos por WhatsApp y entregas coordinadas.</p>
+          <div class="btnRow">
+            <a class="btn btnPrimary" href="https://wa.me/5493585622318?text=Hola%20Riosur%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20productos" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+            <a class="btn btnGhost" href="tel:+543585622318">📞 Llamar</a>
+          </div>
+        </div>
+
+        <div class="heroCard">
+          <span class="pill">📍 Río Cuarto</span>
+          <span class="pill">🚚 Entregas coordinadas</span>
+          <span class="pill">🧾 Venta a comercios</span>
+          <p style="margin:10px 0 0;opacity:.95;line-height:1.6">
+            Ofertas y productos se actualizan automáticamente desde nuestra planilla.
+          </p>
+          <p class="hint" style="color:rgba(255,255,255,.9)">
+            Si algo no se ve, revisá que en la planilla esté “activo = SI”.
+          </p>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <section id="quienes">
+        <div class="sectionTitle">
+          <h2>Quiénes somos</h2>
+          <span>Riosur Distribuidora</span>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3 style="margin:0 0 10px">Distribución para comercios</h3>
+            <p style="margin:0;color:var(--muted);line-height:1.65">
+              En <b>Riosur</b> trabajamos para abastecer comercios con productos alimenticios seleccionados.
+              Nuestro objetivo es darte <b>respuesta rápida</b>, <b>buen precio</b> y <b>reposición eficiente</b>.
+            </p>
+            <ul>
+              <li>✅ Atención personalizada</li>
+              <li>✅ Pedidos por WhatsApp</li>
+              <li>✅ Entregas coordinadas</li>
+              <li>✅ Responsabilidad y confianza</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 10px">Cómo comprar</h3>
+            <p style="margin:0;color:var(--muted);line-height:1.65">
+              1) Nos escribís por WhatsApp<br/>
+              2) Te enviamos disponibilidad y precios<br/>
+              3) Coordinamos entrega o retiro
+            </p>
+            <div class="btnRow" style="margin-top:12px">
+              <a class="btn btnPrimary" href="https://wa.me/5493585622318?text=Hola%20Riosur%2C%20soy%20de%20un%20comercio%20y%20quiero%20lista%20de%20productos%20y%20precios" target="_blank" rel="noopener">📄 Pedir lista</a>
+              <a class="btn btnDark" href="#contacto">📍 Ver contacto</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="productos">
+        <div class="sectionTitle">
+          <h2>Nuestros productos</h2>
+          <span>Se cargan desde la planilla</span>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <input id="search" type="search" placeholder="Buscar producto..." />
+            <select id="category">
+              <option value="">Todas las categorías</option>
+            </select>
+          </div>
+
+          <div id="productosStatus" class="hint">Cargando productos…</div>
+          <div id="productosGrid" class="productsGrid"></div>
+
+          <div class="hint">
+            * Los precios son opcionales. Si no ponés precio, igual se muestra el producto.
+          </div>
+        </div>
+      </section>
+
+      <section id="ofertas">
+        <div class="sectionTitle">
+          <h2>Ofertas</h2>
+          <span>Se cargan desde la planilla</span>
+        </div>
+
+        <div class="card">
+          <div id="ofertasStatus" class="hint">Cargando ofertas…</div>
+          <div id="ofertasGrid" class="offersGrid"></div>
+        </div>
+      </section>
+
+      <section id="trabaja">
+        <div class="sectionTitle">
+          <h2>Trabajá con nosotros</h2>
+          <span>Reparto / Ventas / Depósito</span>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3 style="margin:0 0 10px">Sumate a Riosur</h3>
+            <p style="margin:0;color:var(--muted);line-height:1.65">
+              Si querés trabajar con nosotros, escribinos por WhatsApp con tu nombre, zona y experiencia.
+            </p>
+            <ul>
+              <li>📦 Depósito / armado de pedidos</li>
+              <li>🚚 Reparto</li>
+              <li>📞 Ventas / atención al cliente</li>
+            </ul>
+            <div class="btnRow" style="margin-top:12px">
+              <a class="btn btnPrimary" href="https://wa.me/5493585622318?text=Hola%20Riosur%2C%20quiero%20trabajar%20con%20ustedes.%20Mi%20nombre%20es%3A%20____%20%2F%20Zona%3A%20____%20%2F%20Experiencia%3A%20____" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 10px">Instagram (próximamente)</h3>
+            <p style="margin:0;color:var(--muted);line-height:1.65">
+              Cuando lo crees, lo agregamos con un botón en el menú.
+            </p>
+            <div class="hint">Después lo conectamos para atraer comercios.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto">
+        <div class="sectionTitle">
+          <h2>Contacto</h2>
+          <span>Pedidos y consultas</span>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3 style="margin:0 0 10px">Escribinos</h3>
+            <p style="margin:0;color:var(--muted);line-height:1.65">Respondemos por WhatsApp a la brevedad.</p>
+            <div class="btnRow" style="margin-top:12px">
+              <a class="btn btnPrimary" href="https://wa.me/5493585622318?text=Hola%20Riosur%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">💬 WhatsApp</a>
+              <a class="btn btnDark" href="tel:+543585622318">📞 Llamar</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 10px">Datos</h3>
+            <p style="margin:0;color:var(--muted);line-height:1.65">
+              <b>WhatsApp:</b> +54 9 358 5622318<br/>
+              <b>Zona:</b> Río Cuarto y alrededores
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Riosur Distribuidora · Río Cuarto, Córdoba
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ===========================
+    // 1) PEGÁ ACÁ TUS LINKS CSV
+    // ===========================
+    const PRODUCTOS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSrJ3HqXXtcb_XONYl2W-fz8Fw7rlu8uxlcZCgKOdTnR0TH_k7YzuyuWKzWW9qskyM9BCo2rKFIvwBd/pub?gid=0&single=true&output=csv";
+    const OFERTAS_CSV_URL   = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSrJ3HqXXtcb_XONYl2W-fz8Fw7rlu8uxlcZCgKOdTnR0TH_k7YzuyuWKzWW9qskyM9BCo2rKFIvwBd/pub?gid=514399040&single=true&output=csv";
+
+    const WHATSAPP_BASE = "https://wa.me/5493585622318?text=";
+
+    function normalize(s){
+      return (s ?? "").toString().trim();
+    }
+    function isActive(v){
+      const x = normalize(v).toUpperCase();
+      return x === "SI" || x === "S" || x === "TRUE" || x === "1";
+    }
+    function safeEncode(text){
+      return encodeURIComponent(text);
+    }
+
+    // CSV simple parser (soporta comillas)
+    function parseCSV(csvText){
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++){
+        const ch = csvText[i];
+        const next = csvText[i+1];
+
+        if (ch === '"' && inQuotes && next === '"'){
+          cur += '"'; i++; continue;
+        }
+        if (ch === '"'){
+          inQuotes = !inQuotes; continue;
+        }
+        if (ch === ',' && !inQuotes){
+          row.push(cur); cur = ""; continue;
+        }
+        if ((ch === '\n' || ch === '\r') && !inQuotes){
+          if (cur.length || row.length){
+            row.push(cur);
+            rows.push(row);
+            row = [];
+            cur = "";
+          }
+          continue;
+        }
+        cur += ch;
+      }
+      if (cur.length || row.length){
+        row.push(cur);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function rowsToObjects(rows){
+      if (!rows.length) return [];
+      const headers = rows[0].map(h => normalize(h));
+      const objs = [];
+      for (let i = 1; i < rows.length; i++){
+        const r = rows[i];
+        if (!r || r.every(c => !normalize(c))) continue;
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = normalize(r[idx]));
+        objs.push(obj);
+      }
+      return objs;
+    }
+
+    async function fetchSheetCSV(url){
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error("No se pudo leer la planilla (revisá que esté publicada).");
+      const text = await res.text();
+      return rowsToObjects(parseCSV(text));
+    }
+
+    // Render productos
+    let ALL_PRODUCTS = [];
+    function buildCategoryOptions(products){
+      const select = document.getElementById("category");
+      const cats = Array.from(new Set(products.map(p => normalize(p.categoria)).filter(Boolean))).sort((a,b)=>a.localeCompare(b));
+      // limpiar
+      select.innerHTML = `<option value="">Todas las categorías</option>` + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    }
+
+    function escapeHtml(str){
+      return (str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m]));
+    }
+
+    function productCard(p){
+      const nombre = normalize(p.nombre);
+      const categoria = normalize(p.categoria);
+      const descripcion = normalize(p.descripcion);
+      const presentacion = normalize(p.presentacion);
+      const precio = normalize(p.precio);
+      const img = normalize(p.imagen_url);
+      const waText = normalize(p.whatsapp_text) || `Hola Riosur, quiero pedir: ${nombre}${presentacion ? " ("+presentacion+")" : ""}`;
+      const waLink = WHATSAPP_BASE + safeEncode(waText);
+
+      return `
+        <div class="pCard">
+          ${img ? `<img class="pImg" src="${escapeHtml(img)}" alt="${escapeHtml(nombre)}" loading="lazy" />`
+               : `<div class="pImg" style="display:grid;place-items:center;color:#9ca3af;font-weight:900">SIN FOTO</div>`}
+          <div class="pBody">
+            <div class="pTop">
+              <div>
+                <p class="pCat">${escapeHtml(categoria)}</p>
+                <h3 class="pName">${escapeHtml(nombre)}</h3>
+              </div>
+              ${precio ? `<div class="tag">${escapeHtml(precio)}</div>` : ``}
+            </div>
+            ${descripcion ? `<p class="pDesc">${escapeHtml(descripcion)}</p>` : ``}
+            <div class="pMeta">
+              ${presentacion ? `<span class="tag">📦 ${escapeHtml(presentacion)}</span>` : ``}
+            </div>
+            <div class="pActions">
+              <a class="btn btnPrimary" href="${waLink}" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProducts(){
+      const q = normalize(document.getElementById("search").value).toLowerCase();
+      const cat = normalize(document.getElementById("category").value).toLowerCase();
+
+      const filtered = ALL_PRODUCTS.filter(p => {
+        if (!isActive(p.activo)) return false;
+        const text = `${p.nombre} ${p.descripcion} ${p.presentacion} ${p.categoria}`.toLowerCase();
+        const matchesQ = !q || text.includes(q);
+        const matchesCat = !cat || normalize(p.categoria).toLowerCase() === cat;
+        return matchesQ && matchesCat;
+      });
+
+      const grid = document.getElementById("productosGrid");
+      const status = document.getElementById("productosStatus");
+
+      if (!filtered.length){
+        status.innerHTML = `<span class="error">No hay productos para mostrar.</span> (Revisá: activo = SI)`;
+        grid.innerHTML = "";
+        return;
+      }
+
+      status.textContent = `${filtered.length} producto(s)`;
+      grid.innerHTML = filtered.map(productCard).join("");
+    }
+
+    // Render ofertas
+    function offerCard(o){
+      const titulo = normalize(o.titulo);
+      const detalle = normalize(o.detalle);
+      const vigencia = normalize(o.vigencia);
+      const img = normalize(o.imagen_url);
+      const waText = normalize(o.whatsapp_text) || `Hola Riosur, me interesa la oferta: ${titulo}`;
+      const waLink = WHATSAPP_BASE + safeEncode(waText);
+
+      return `
+        <div class="oCard">
+          ${img ? `<img class="oImg" src="${escapeHtml(img)}" alt="${escapeHtml(titulo)}" loading="lazy" />`
+               : `<div class="oImg" style="display:grid;place-items:center;color:#9ca3af;font-weight:900">OFERTA</div>`}
+          <div class="oBody">
+            <span class="badge">🔥 Oferta</span>
+            <h3 class="oTitle">${escapeHtml(titulo)}</h3>
+            <p class="oDetail">${escapeHtml(detalle)}</p>
+            ${vigencia ? `<p class="hint">🗓️ Vigencia: ${escapeHtml(vigencia)}</p>` : ``}
+            <div class="oFooter">
+              <a class="btn btnPrimary" href="${waLink}" target="_blank" rel="noopener">💬 Consultar</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function init(){
+      try{
+        if (PRODUCTOS_CSV_URL.includes("PEGAR_ACA") || OFERTAS_CSV_URL.includes("PEGAR_ACA")){
+          document.getElementById("productosStatus").innerHTML = `<span class="error">Falta pegar los links CSV de tu Google Sheet.</span>`;
+          document.getElementById("ofertasStatus").innerHTML = `<span class="error">Falta pegar los links CSV de tu Google Sheet.</span>`;
+          return;
+        }
+
+        // Productos
+        const productos = await fetchSheetCSV(PRODUCTOS_CSV_URL);
+        ALL_PRODUCTS = productos;
+        buildCategoryOptions(ALL_PRODUCTS);
+        document.getElementById("search").addEventListener("input", renderProducts);
+        document.getElementById("category").addEventListener("change", renderProducts);
+        renderProducts();
+
+        // Ofertas
+        const ofertas = await fetchSheetCSV(OFERTAS_CSV_URL);
+        const activeOffers = ofertas.filter(o => isActive(o.activo));
+        const statusO = document.getElementById("ofertasStatus");
+        const gridO = document.getElementById("ofertasGrid");
+
+        if (!activeOffers.length){
+          statusO.innerHTML = `<span class="error">No hay ofertas activas.</span> (Revisá: activo = SI)`;
+          gridO.innerHTML = "";
+        } else {
+          statusO.textContent = `${activeOffers.length} oferta(s)`;
+          gridO.innerHTML = activeOffers.map(offerCard).join("");
+        }
+
+      } catch(err){
+        document.getElementById("productosStatus").innerHTML = `<span class="error">Error:</span> ${escapeHtml(err.message)}`;
+        document.getElementById("ofertasStatus").innerHTML = `<span class="error">Error:</span> ${escapeHtml(err.message)}`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
